@@ -1,0 +1,11 @@
+# Outside hosts this project talks to, beyond its own domain (see the principles).
+# One host per line, each with a comment above it saying what it's for and, for scripts,
+# styles, fonts and APIs, the date Kyle approved it. Empty means the lab only talks to
+# kylepace.dev.
+
+# YouTube's public channel feeds, read by the Worker (server side) for each row. Approved by Kyle 2026-12-13.
+www.youtube.com
+# YouTube's privacy-enhanced player, loaded only when a visitor presses play. Approved by Kyle 2026-12-13.
+www.youtube-nocookie.com
+# Video thumbnails: content images for the videos shown (image rule, no approval needed).
+i.ytimg.com

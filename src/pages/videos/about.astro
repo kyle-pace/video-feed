@@ -1,0 +1,97 @@
+---
+// About Video feed. The title, headings, order and step format follow the about-page skill
+// (.agents/skills/about-page/SKILL.md): plain words that are the same on every lab. The
+// look can follow the lab's theme; the words never do. Leave out sections that don't
+// apply rather than filling them. Numbers and dates come from the lab's data at build
+// time, never typed in.
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import '../../styles/theme.css';
+
+// "How it works": in the order things happen, from the source to the visitor's screen.
+// Each step's name is a plain sentence about what happens, never a play on the theme.
+const steps = [
+  {
+    name: 'Kyle picks the channels',
+    where: 'A list in the code (src/data/channels.ts)',
+    body: ['Every channel and live stream on the page is chosen by hand and sorted into a section. Nothing is recommended by an algorithm.'],
+  },
+  {
+    name: 'The server reads each channel’s newest videos',
+    where: 'Cloudflare, when you open the page',
+    body: [
+      'It reads each channel’s public YouTube feed, the same list a podcast app or RSS reader would get. Each feed is kept for 30 minutes and the page for 15, so new uploads show up within about an hour.',
+    ],
+  },
+  {
+    name: 'Your browser shows the guide',
+    where: 'Your phone or computer',
+    body: ['One row per channel, newest first. Thumbnails come from YouTube’s image server.'],
+  },
+  {
+    name: 'You press play',
+    where: 'YouTube’s player, on this page',
+    body: ['The video or stream plays in the screen at the top using YouTube’s privacy-enhanced player (youtube-nocookie.com). Cmd or Ctrl-click opens it on YouTube instead.'],
+  },
+];
+---
+
+<LabLayout
+  lab={{ name: 'Video feed', href: '/videos/' }}
+  about="/videos/about/"
+  title="About Video feed"
+  description="What Video feed is, how it works and what it collects."
+  image="/videos/og-about.png"
+  imageAlt="About Video feed: what it is and how it works, on kylepace.dev."
+>
+
+  <article class="lab-page about-page prose">
+    <h1 class="title">About Video feed</h1>
+
+    <section aria-labelledby="what-title">
+      <h2 id="what-title">What it is</h2>
+      <p>
+        <a href="/videos/">Video feed</a> is a YouTube homepage with only the channels Kyle picked: 24/7 music streams to put on,
+        plus the newest videos from the music, cooking and coffee channels he actually watches.
+      </p>
+      <p>It’s for Kyle first, and for anyone curious about what he watches.</p>
+    </section>
+
+    <section aria-labelledby="how-title">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        {
+          steps.map((step) => (
+            <li>
+              <h3>{step.name}</h3>
+              <p class="where">Where it runs: {step.where}.</p>
+              {step.body.map((text) => <p>{text}</p>)}
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="good-title">
+      <h2 id="good-title">Good to know</h2>
+      <p>New uploads can take up to about an hour to appear. Shorts are mixed in with regular videos, because YouTube’s feed doesn’t mark them.</p>
+      <p>The live streams are listed by hand. If a channel restarts one, its tile plays the old recording until the list is updated.</p>
+    </section>
+
+    <section aria-labelledby="privacy-title">
+      <h2 id="privacy-title">Privacy</h2>
+      <p>
+        Analytics works the same as the rest of kylepace.dev: anonymous, no cookies, and you can turn it off (<a
+          href="https://kylepace.dev/privacy/">privacy</a
+        >). Thumbnails load from YouTube’s image server (i.ytimg.com). The player loads from youtube-nocookie.com only when you press play, and YouTube’s own privacy policy covers what it collects then.
+      </p>
+    </section>
+
+    <section aria-labelledby="contact-title">
+      <h2 id="contact-title">Get in touch</h2>
+      <p>
+        Questions or something that looks wrong: email <a href="mailto:mail@kylepace.net">mail@kylepace.net</a>. The code is public:{' '}
+        <a href="https://github.com/kyle-pace/video-feed">github.com/kyle-pace/video-feed</a>.
+      </p>
+    </section>
+  </article>
+</LabLayout>

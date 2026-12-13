@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns:yt="http://www.youtube.com/xml/schemas/2015" xmlns:media="http://search.yahoo.com/mrss/" xmlns="http://www.w3.org/2005/Atom">
+ <link rel="self" href="http://www.youtube.com/feeds/videos.xml?channel_id=UChWFSVCmxh3VnQGyDfhPgGw"/>
+ <id>yt:channel:hWFSVCmxh3VnQGyDfhPgGw</id>
+ <yt:channelId>hWFSVCmxh3VnQGyDfhPgGw</yt:channelId>
+ <title>Yawaraka Jazz</title>
+ <entry>
+  <id>yt:video:YkQl_xVBP1Y</id>
+  <yt:videoId>YkQl_xVBP1Y</yt:videoId>
+  <yt:channelId>UChWFSVCmxh3VnQGyDfhPgGw</yt:channelId>
+  <title>Cozy Night Jazz Vinyl Set // Warm Hard Bop &amp; Ballads</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=YkQl_xVBP1Y"/>
+  <author><name>Yawaraka Jazz</name></author>
+  <published>2026-10-31T10:00:12+00:00</published>
+  <updated>2026-11-02T01:12:40+00:00</updated>
+  <media:group><media:title>Cozy Night Jazz Vinyl Set // Warm Hard Bop &amp; Ballads</media:title></media:group>
+ </entry>
+ <entry>
+  <id>yt:video:_djp-N8j_7I</id>
+  <yt:videoId>_djp-N8j_7I</yt:videoId>
+  <yt:channelId>UChWFSVCmxh3VnQGyDfhPgGw</yt:channelId>
+  <title>Classic Christmas Jazz Vinyl Set // Holiday Swing</title>
+  <link rel="alternate" href="https://www.youtube.com/watch?v=_djp-N8j_7I"/>
+  <author><name>Yawaraka Jazz</name></author>
+  <published>2026-11-30T10:00:05+00:00</published>
+  <updated>2026-12-01T03:20:11+00:00</updated>
+ </entry>
+</feed>
