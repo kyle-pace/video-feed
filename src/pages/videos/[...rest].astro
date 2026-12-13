@@ -1,0 +1,8 @@
+---
+// Video feed started at kylepace.dev/videos/ on 2026-12-13 and moved to /watch/ the same
+// day. This keeps old links working: anything under /videos/ goes to the same page under
+// /watch/ with a permanent redirect.
+export const prerender = false;
+const rest = Astro.params.rest ?? '';
+return Astro.redirect(`/watch/${rest ? `${rest}/` : ''}`, 301);
+---

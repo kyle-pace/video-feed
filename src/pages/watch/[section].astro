@@ -1,0 +1,53 @@
+---
+// One section's own page, like kylepace.dev/watch/cooking/: every channel in it merged
+// into one listing, newest first. Listen also gets the on-air streams on top.
+import Frame from '../../components/Frame.astro';
+import OnAir from '../../components/OnAir.astro';
+import Listings from '../../components/Listings.astro';
+import { sections } from '../../data/channels';
+import { loadSection } from '../../lib/load';
+
+export const prerender = false;
+
+const section = sections.find((s) => s.slug === Astro.params.section);
+if (!section) return new Response(null, { status: 404 });
+
+Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=900');
+const items = await loadSection(section);
+---
+
+<Frame
+  title={`${section.name} on Video feed`}
+  description={`New videos from ${section.channels.map((c) => c.name).join(', ')}, picked by Kyle.`}
+  current={section.slug}
+>
+  <h1>{section.name}</h1>
+  <p class="channels">
+    From{' '}
+    {
+      section.channels.map((c, i) => (
+        <>
+          <a href={`https://www.youtube.com/channel/${c.id}`}>{c.name}</a>
+          {i < section.channels.length - 2 ? ', ' : i === section.channels.length - 2 ? ' and ' : '.'}
+        </>
+      ))
+    }
+  </p>
+
+  {section.streams && <OnAir streams={section.streams} section={section.slug} />}
+  {section.streams && <h2>New uploads</h2>}
+  <Listings items={items} section={section.slug} />
+</Frame>
+
+<style>
+  .channels {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-6);
+    color: var(--ink-muted);
+  }
+
+  .channels a {
+    color: var(--ink);
+    text-underline-offset: 0.15em;
+  }
+</style>

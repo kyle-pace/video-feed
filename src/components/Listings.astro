@@ -1,0 +1,107 @@
+---
+// A listings column: one line per video, newest first, like a printed TV guide. The still
+// on the left, then the title, the channel and the day it went up.
+import type { Listing } from '../lib/load';
+import { thumb, watchUrl, dated } from '../lib/load';
+
+interface Props { items: Listing[]; section: string; showChannel?: boolean; }
+const { items, section, showChannel = true } = Astro.props;
+---
+
+{
+  items.length ? (
+    <ol class="listings">
+      {items.map((v, i) => (
+        <li>
+          <a href={watchUrl(v.id)} data-play={v.id} data-kind="video" data-section={section} data-channel={v.channel} data-title={v.title}>
+            <img src={thumb(v.id)} alt="" width="320" height="180" loading={i < 4 ? 'eager' : 'lazy'} referrerpolicy="no-referrer" />
+            <span class="text">
+              <span class="name">{v.title}</span>
+              <span class="meta">
+                {showChannel && <span>{v.channel}</span>}
+                <time datetime={v.published}>{dated(v.published)}</time>
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  ) : (
+    <p class="off">Couldn’t reach these channels just now. Try again in a bit.</p>
+  )
+}
+
+<style>
+  .listings {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 22rem), 1fr));
+    gap: 0 var(--space-6);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  li {
+    border-top: 1px solid var(--line);
+  }
+
+  a {
+    display: grid;
+    grid-template-columns: minmax(7rem, min(40%, 13rem)) minmax(0, 1fr);
+    gap: var(--space-3);
+    align-items: start;
+    padding-block: var(--space-3);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--line);
+  }
+
+  .text {
+    display: grid;
+    gap: var(--space-1);
+  }
+
+  .name {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    overflow: hidden;
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--space-3);
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+
+  a[aria-current='true'] .name,
+  a:hover .name {
+    color: var(--accent-ink);
+  }
+
+  a[aria-current='true'] img {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+
+  .off {
+    color: var(--ink-muted);
+  }
+</style>

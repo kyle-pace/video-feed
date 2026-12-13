@@ -1,0 +1,114 @@
+---
+// The on-air strip: big tiles for 24/7 live streams. The one bold element (design/PLAN.md).
+import type { Stream } from '../data/channels';
+import { thumb, watchUrl } from '../lib/load';
+
+interface Props { streams: Stream[]; section: string; }
+const { streams, section } = Astro.props;
+---
+
+<div class="onair">
+  <h2 class="label">On air</h2>
+  <ul>
+    {
+      streams.map((s) => (
+        <li>
+          <a href={watchUrl(s.id)} data-play={s.id} data-kind="stream" data-section={section} data-channel={s.channel} data-title={s.title}>
+            <img src={thumb(s.id)} alt="" width="320" height="180" referrerpolicy="no-referrer" />
+            <span class="lamp">Live</span>
+            <span class="name">{s.title}</span>
+            <span class="by">{s.channel}</span>
+          </a>
+        </li>
+      ))
+    }
+  </ul>
+</div>
+
+<style>
+  .onair {
+    margin-bottom: var(--space-10, 2.5rem);
+  }
+
+  .label {
+    margin: 0 0 var(--space-3);
+    padding: 0;
+    border: 0;
+    font-size: var(--step-0);
+  }
+
+  ul {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 7.5rem), 1fr));
+    gap: var(--space-3);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  a {
+    position: relative;
+    display: grid;
+    gap: var(--space-1);
+    height: 100%;
+    padding: var(--space-2);
+    border: 2px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg-raised);
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    border-radius: var(--radius-sm);
+    background: var(--line);
+  }
+
+  .lamp {
+    position: absolute;
+    top: var(--space-4);
+    left: var(--space-4);
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4em;
+    padding: 0.1em 0.5em;
+    border-radius: var(--radius-sm);
+    background: #08070c;
+    color: #fff;
+    font-size: var(--step--1);
+    font-weight: 700;
+  }
+
+  .lamp::before {
+    content: '';
+    width: 0.6em;
+    height: 0.6em;
+    border-radius: 50%;
+    background: #ff4b2b;
+    box-shadow: 0 0 0.5em #ff4b2b;
+  }
+
+  .name {
+    font-weight: 700;
+    line-height: 1.3;
+  }
+
+  .by {
+    color: var(--ink-muted);
+    font-size: var(--step--1);
+  }
+
+  a:focus-visible {
+    outline: 3px solid var(--accent-ink);
+    outline-offset: 3px;
+  }
+
+  a[aria-current='true'] .name,
+  a:hover .name {
+    color: var(--accent-ink);
+  }
+</style>

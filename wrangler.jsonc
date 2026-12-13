@@ -2,12 +2,17 @@
   // Cloudflare Workers config. The Astro adapter fills in the entry point and static
   // assets at build time; settings here are merged into that.
   "$schema": "node_modules/wrangler/config-schema.json",
+  // The Worker keeps its first name, "videos": Cloudflare Workers Builds is connected to it
+  // by that name. The lab moved to /watch/ the same day it launched.
   "name": "videos",
   "compatibility_date": "2026-11-01",
   "observability": { "enabled": true },
-  // Claims kylepace.dev/videos on the hub's domain. Routes win over the hub's
+  // Claims kylepace.dev/watch on the hub's domain. Routes win over the hub's
   // Custom Domain, so only these paths reach this Worker.
   "routes": [
+    { "pattern": "kylepace.dev/watch", "zone_name": "kylepace.dev" },
+    { "pattern": "kylepace.dev/watch/*", "zone_name": "kylepace.dev" },
+    // The first address, kept so old links redirect to /watch/ (src/pages/videos/).
     { "pattern": "kylepace.dev/videos", "zone_name": "kylepace.dev" },
     { "pattern": "kylepace.dev/videos/*", "zone_name": "kylepace.dev" }
   ]

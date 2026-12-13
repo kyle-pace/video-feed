@@ -2,11 +2,11 @@
 
 Live music streams and new videos from the YouTube channels Kyle picked.
 
-Live at [kylepace.dev/videos/](https://kylepace.dev/videos/), one of the labs on [kylepace.dev](https://kylepace.dev/labs/).
+Live at [kylepace.dev/watch/](https://kylepace.dev/watch/), one of the labs on [kylepace.dev](https://kylepace.dev/labs/).
 
 ## What it does
 
-A YouTube homepage with only the channels Kyle picked. Listen has the 24/7 live music streams (the on-air strip) plus new uploads from music channels; Learn music, Cooking and Coffee show each channel's newest videos as one row per channel. Press play and it plays in the screen on the page, from YouTube's privacy-enhanced player.
+A YouTube homepage with only the channels Kyle picked. The front page (/watch/) has the 24/7 live music streams (the on-air strip) and a preview of each section. Each section (Listen, Learn music, Cooking, Coffee) has its own page at /watch/<section>/ listing every channel in it, newest first. Press play and it plays in the screen on the page, from YouTube's privacy-enhanced player.
 
 - **The curation** is one file: `src/data/channels.ts`. Add a channel by adding a line.
 - **The data** comes from each channel's public RSS feed, read by the Worker when the page is opened (`src/lib/feed.ts`), cached 30 minutes per feed and 15 minutes per page. No API key.
@@ -17,7 +17,7 @@ A YouTube homepage with only the channels Kyle picked. Listen has the 24/7 live 
 
 ```sh
 npm install
-npm run dev      # local site at localhost:4321/videos/
+npm run dev      # local site at localhost:4321/watch/
 npm run build    # must pass before pushing
 npm run check    # accessibility, sideways scrolling, JavaScript weight, screenshots
 npm run og       # re-render the share cards from design/og*.html

@@ -1,0 +1,217 @@
+---
+// The shell every Video feed page shares: LabLayout, the title, the section links, and the
+// screen that plays whatever you pick. On wide screens the screen stays on the right while
+// you browse; on narrow ones it appears above the page once something is playing.
+import LabLayout from 'kp-design/layouts/LabLayout.astro';
+import '../styles/theme.css';
+import { sections } from '../data/channels';
+
+interface Props {
+  title: string;
+  description: string;
+  /** The section being shown, or undefined on the front page. */
+  current?: string;
+}
+const { title, description, current } = Astro.props;
+---
+
+<LabLayout
+  lab={{ name: 'Video feed', href: '/watch/' }}
+  about="/watch/about/"
+  title={title}
+  description={description}
+  image="/watch/og.png"
+  imageAlt="Video feed: a listings guide of YouTube channels with an on-air strip of live music streams."
+>
+  <div class="lab-page feed">
+    <p class="title"><a href="/watch/" aria-current={current ? undefined : 'page'}>Video feed</a></p>
+
+    <nav class="sections" aria-label="Sections">
+      {
+        sections.map((s) => (
+          <a href={`/watch/${s.slug}/`} aria-current={s.slug === current ? 'page' : undefined}>
+            {s.name}
+          </a>
+        ))
+      }
+    </nav>
+
+    <div class="layout">
+      <aside class="stage" aria-label="Player">
+        <div class="screen" data-screen>
+          <p class="idle">Pick a stream or a video. It plays here.</p>
+        </div>
+        <p class="now" data-now aria-live="polite" hidden>
+          <span data-now-title></span>
+          <a data-now-link href="https://www.youtube.com/">Open on YouTube</a>
+        </p>
+      </aside>
+
+      <div class="guide">
+        <slot />
+      </div>
+    </div>
+  </div>
+</LabLayout>
+
+<script>
+  // Plays a stream or video in the screen instead of leaving for YouTube. A plain click
+  // plays it here; Cmd/Ctrl/Shift/middle-click still opens YouTube like a normal link.
+  import { track } from '../lib/track';
+
+  const screen = document.querySelector<HTMLElement>('[data-screen]');
+  const now = document.querySelector<HTMLElement>('[data-now]');
+  const nowTitle = document.querySelector<HTMLElement>('[data-now-title]');
+  const nowLink = document.querySelector<HTMLAnchorElement>('[data-now-link]');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+  document.addEventListener('click', (event) => {
+    const link = (event.target as Element).closest<HTMLAnchorElement>('a[data-play]');
+    if (!link || !screen || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+
+    const { play: id = '', title = '', channel = '', kind = 'video', section = '' } = link.dataset;
+    const frame = document.createElement('iframe');
+    frame.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}?autoplay=1&rel=0`;
+    frame.title = `${title}, from ${channel}`;
+    frame.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
+    frame.referrerPolicy = 'strict-origin-when-cross-origin';
+    screen.replaceChildren(frame);
+    screen.closest('.stage')?.classList.add('playing');
+
+    document.querySelectorAll('a[data-play][aria-current="true"]').forEach((a) => a.removeAttribute('aria-current'));
+    link.setAttribute('aria-current', 'true');
+    if (now && nowTitle && nowLink) {
+      nowTitle.textContent = `Now playing: ${title}, from ${channel}.`;
+      nowLink.href = link.href;
+      now.hidden = false;
+    }
+
+    const box = screen.getBoundingClientRect();
+    if (box.top < 0 || box.bottom > innerHeight) {
+      screen.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
+    }
+
+    track(kind === 'stream' ? 'Played Stream' : 'Played Video', { video_id: id, channel, section });
+  });
+</script>
+
+<style>
+  .title a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .sections {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-6);
+    margin-bottom: var(--space-6);
+    padding-block: var(--space-2);
+    border-block: 1px solid var(--line);
+  }
+
+  .sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--ink);
+    font-weight: 700;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+  }
+
+  .sections a:hover {
+    color: var(--accent-ink);
+  }
+
+  .sections a[aria-current='page'] {
+    border-bottom-color: var(--accent);
+  }
+
+  .layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  @media (max-width: 69.99rem) {
+    .stage:not(.playing) {
+      display: none;
+    }
+  }
+
+  @media (min-width: 70rem) {
+    .layout {
+      grid-template-columns: minmax(0, 1fr) minmax(22rem, 36%);
+    }
+
+    .stage {
+      order: 2;
+      position: sticky;
+      top: var(--space-4);
+      align-self: start;
+    }
+  }
+
+  .screen {
+    display: grid;
+    place-items: center;
+    aspect-ratio: 16 / 9;
+    padding: var(--space-4);
+    border: 6px solid var(--bg-raised);
+    outline: 1px solid var(--line);
+    border-radius: var(--radius);
+    background: #08070c;
+    color: #d8d2e4;
+    scroll-margin-top: var(--space-4);
+  }
+
+  /* :global because the player is added by the script, so scoped styles would miss it. */
+  .screen:has(:global(iframe)) {
+    display: block;
+    padding: 0;
+  }
+
+  .screen :global(iframe) {
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+
+  .idle {
+    margin: 0;
+    text-align: center;
+  }
+
+  .now {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-1) var(--space-4);
+    margin: var(--space-3) 0 0;
+    color: var(--ink-muted);
+  }
+
+  .now[hidden] {
+    display: none;
+  }
+
+  .now a {
+    color: var(--accent-ink);
+    font-weight: 700;
+  }
+
+  /* Shared by the pages' own markup inside the slot. */
+  .guide :global(h1),
+  .guide :global(h2) {
+    margin: 0 0 var(--space-4);
+    padding-bottom: var(--space-2);
+    border-bottom: 3px solid var(--ink);
+    font-size: var(--step-2);
+    line-height: 1.1;
+  }
+
+  .guide :global(section) {
+    margin-bottom: var(--space-12);
+  }
+</style>
