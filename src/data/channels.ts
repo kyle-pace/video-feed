@@ -39,6 +39,7 @@ export const sections: Section[] = [
     name: 'DJ sets',
     picks: [
       { id: 'QqUBoYmFyKI', title: 'Electronic mix with Japanese dyers', channel: 'Login.jp' },
+      { id: 'f6jBSMP7uc8', title: 'The Nujabes Mix, live covers', channel: 'OMA' },
     ],
     channels: [
       { id: 'UCGBpxWJr9FNOcFYA5GkKrMg', name: 'Boiler Room' },
