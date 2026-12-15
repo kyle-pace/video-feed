@@ -1,6 +1,6 @@
 ---
-// Video feed's front page, at kylepace.dev/watch/: the on-air streams, then the newest few
-// videos from each section, each linking to that section's own page (./[section].astro).
+// Music feed's front page, at kylepace.dev/watch/: the on-air streams, then the newest few
+// videos from each section (and any sets Kyle picked by hand), each linking to that section's own page (./[section].astro).
 //
 // Rendered by the Worker on each visit so it's current. Each channel's feed is cached for
 // 30 minutes (src/lib/feed.ts) and the page for 15, so YouTube is asked rarely. Nothing
@@ -10,19 +10,21 @@ import OnAir from '../../components/OnAir.astro';
 import Listings from '../../components/Listings.astro';
 import { sections } from '../../data/channels';
 import { loadSection } from '../../lib/load';
+import { bands } from '../../data/stations';
 
 export const prerender = false;
 Astro.response.headers.set('Cache-Control', 'public, max-age=300, s-maxage=900');
 
 const previews = await Promise.all(sections.map(async (s) => ({ ...s, items: (await loadSection(s)).slice(0, 4) })));
+const stationCount = bands.reduce((n, b) => n + b.stations.length, 0);
 const streams = sections.flatMap((s) => (s.streams ?? []).map((stream) => ({ stream, section: s.slug })));
 ---
 
 <Frame
-  title="Video feed"
-  description="Live music streams and new videos from the YouTube channels Kyle picked, sorted into Listen, Learn music, Cooking and Coffee."
+  title="Music feed"
+  description="DJ sets, live sessions and 24/7 music streams from the YouTube channels Kyle picked, plus a dial of radio stations and mix archives around the web."
 >
-  <h1 class="visually-hidden">Video feed</h1>
+  <h1 class="visually-hidden">Music feed</h1>
   {streams.length > 0 && <OnAir streams={streams.map((s) => s.stream)} section="listen" />}
 
   {
@@ -31,6 +33,7 @@ const streams = sections.flatMap((s) => (s.streams ?? []).map((stream) => ({ str
         <h2 id={`${s.slug}-title`}>
           <a href={`/watch/${s.slug}/`}>{s.name}</a>
         </h2>
+        {s.picks && <OnAir streams={s.picks} section={s.slug} label="Picked by Kyle" live={false} level={3} />}
         <Listings items={s.items} section={s.slug} />
         <p class="more">
           <a href={`/watch/${s.slug}/`}>Everything in {s.name}</a>
@@ -38,6 +41,15 @@ const streams = sections.flatMap((s) => (s.streams ?? []).map((stream) => ({ str
       </section>
     ))
   }
+
+  <section aria-labelledby="radio-title">
+    <h2 id="radio-title"><a href="/watch/radio/">Radio dial</a></h2>
+    <p class="dial">
+      Beyond YouTube: {stationCount} places to listen on the web, from Radio Garden’s globe of live stations to
+      KEXP, NTS and mix archives.
+    </p>
+    <p class="more"><a href="/watch/radio/">Turn the dial</a></p>
+  </section>
 </Frame>
 
 <style>
@@ -60,6 +72,12 @@ const streams = sections.flatMap((s) => (s.streams ?? []).map((stream) => ({ str
     min-height: 2.75rem;
     color: var(--accent-ink);
     font-weight: 700;
+  }
+
+  .dial {
+    max-width: var(--measure);
+    margin: 0;
+    color: var(--ink-muted);
   }
 
   .visually-hidden {

@@ -1,14 +1,16 @@
 ---
-// One section's own page, like kylepace.dev/watch/cooking/: every channel in it merged
-// into one listing, newest first. Listen also gets the on-air streams on top.
+// One section's own page, like kylepace.dev/watch/dj-sets/: every channel in it merged
+// into one listing, newest first. Listen also gets the on-air streams on top, and a
+// section with picks shows them first.
 import Frame from '../../components/Frame.astro';
 import OnAir from '../../components/OnAir.astro';
 import Listings from '../../components/Listings.astro';
-import { sections } from '../../data/channels';
+import { sections, retired } from '../../data/channels';
 import { loadSection } from '../../lib/load';
 
 export const prerender = false;
 
+if (retired.includes(Astro.params.section ?? '')) return Astro.redirect('/watch/', 301);
 const section = sections.find((s) => s.slug === Astro.params.section);
 if (!section) return new Response(null, { status: 404 });
 
@@ -17,7 +19,7 @@ const items = await loadSection(section);
 ---
 
 <Frame
-  title={`${section.name} on Video feed`}
+  title={`${section.name} on Music feed`}
   description={`New videos from ${section.channels.map((c) => c.name).join(', ')}, picked by Kyle.`}
   current={section.slug}
 >
@@ -35,7 +37,8 @@ const items = await loadSection(section);
   </p>
 
   {section.streams && <OnAir streams={section.streams} section={section.slug} />}
-  {section.streams && <h2>New uploads</h2>}
+  {section.picks && <OnAir streams={section.picks} section={section.slug} label="Picked by Kyle" live={false} />}
+  {(section.streams || section.picks) && <h2>New uploads</h2>}
   <Listings items={items} section={section.slug} />
 </Frame>
 

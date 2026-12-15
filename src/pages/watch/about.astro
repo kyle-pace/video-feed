@@ -1,5 +1,5 @@
 ---
-// About Video feed. The title, headings, order and step format follow the about-page skill
+// About Music feed. The title, headings, order and step format follow the about-page skill
 // (.agents/skills/about-page/SKILL.md): plain words that are the same on every lab. The
 // look can follow the lab's theme; the words never do. Leave out sections that don't
 // apply rather than filling them. Numbers and dates come from the lab's data at build
@@ -13,7 +13,7 @@ const steps = [
   {
     name: 'Kyle picks the channels',
     where: 'A list in the code (src/data/channels.ts)',
-    body: ['Every channel and live stream on the page is chosen by hand and sorted into a section. Nothing is recommended by an algorithm.'],
+    body: ['Every channel, live stream, picked set and radio station on the page is chosen by hand and sorted into a section. Nothing is recommended by an algorithm.'],
   },
   {
     name: 'The server reads each channel’s newest videos',
@@ -25,7 +25,7 @@ const steps = [
   {
     name: 'Your browser shows the guide',
     where: 'Your phone or computer',
-    body: ['The front page shows the live streams and a few of the newest videos from each section. Each section has its own page with everything from its channels, newest first. Thumbnails come from YouTube’s image server.'],
+    body: ['The front page shows the live streams, the sets Kyle picked and a few of the newest videos from each section. Each section has its own page with everything from its channels, newest first. Thumbnails come from YouTube’s image server.'],
   },
   {
     name: 'You press play',
@@ -36,22 +36,23 @@ const steps = [
 ---
 
 <LabLayout
-  lab={{ name: 'Video feed', href: '/watch/' }}
+  lab={{ name: 'Music feed', href: '/watch/' }}
   about="/watch/about/"
-  title="About Video feed"
-  description="What Video feed is, how it works and what it collects."
+  title="About Music feed"
+  description="What Music feed is, how it works and what it collects."
   image="/watch/og-about.png"
-  imageAlt="About Video feed: what it is and how it works, on kylepace.dev."
+  imageAlt="About Music feed: what it is and how it works, on kylepace.dev."
 >
 
   <article class="lab-page about-page prose">
-    <h1 class="title">About Video feed</h1>
+    <h1 class="title">About Music feed</h1>
 
     <section aria-labelledby="what-title">
       <h2 id="what-title">What it is</h2>
       <p>
-        <a href="/watch/">Video feed</a> is a YouTube homepage with only the channels Kyle picked: 24/7 music streams to put on,
-        plus the newest videos from the music, cooking and coffee channels he actually watches.
+        <a href="/watch/">Music feed</a> is a homepage for music on the web, with only what Kyle picked: 24/7 streams to put on,
+        DJ sets and live sessions from the YouTube channels he actually watches, and a Radio dial of stations and mix
+        archives to try beyond YouTube.
       </p>
       <p>
         Kyle built it because YouTube’s homepage buries the channels he loves under whatever the algorithm wants him to
@@ -78,6 +79,7 @@ const steps = [
     <section aria-labelledby="good-title">
       <h2 id="good-title">Good to know</h2>
       <p>New uploads can take up to about an hour to appear. Shorts are mixed in with regular videos, because YouTube’s feed doesn’t mark them.</p>
+      <p>The Radio dial links out to each station’s own site, so what you hear there is up to them, along with what they collect.</p>
       <p>The live streams are listed by hand. If a channel restarts one, its tile plays the old recording until the list is updated.</p>
     </section>
 
