@@ -1,12 +1,12 @@
-# Design plan: Video feed
+# Design plan: Music feed
 
-Video feed is a standalone lab on kylepace.dev (kp-design's `LabLayout`). The tokens live in
+Music feed (it was Video feed until 2026-12-15) is a standalone lab on kylepace.dev (kp-design's `LabLayout`). The tokens live in
 `src/styles/theme.css`.
 
 ## Subject and audience
 
-A YouTube homepage with only the channels Kyle picked, sorted by what he's in the mood for:
-music to put on, music to learn, cooking and coffee. It's for Kyle first, and for anyone curious
+A music homepage with only what Kyle picked: streams to put on, DJ sets, live sessions, music
+to learn from, and a Radio dial of stations on the web beyond YouTube. It's for Kyle first, and for anyone curious
 what he watches.
 
 ## Concept
@@ -35,8 +35,8 @@ lamp. Click one and it plays in the screen at the top of the page. Everything el
 
 ```
 [More labs]                                  [About this project]
-Video feed
-[ Listen ][ Learn music ][ Cooking ][ Coffee ]        <- section links
+Music feed
+[ Listen ][ DJ sets ][ Live sessions ][ Learn music ][ Radio dial ]   <- section links
 
 +--------------------------------------------+
 |                 the screen                 |        <- empty until you pick something
@@ -48,9 +48,14 @@ On air  [tile][tile][tile][tile][tile]                 <- the bold element
 Yawaraka Jazz   [prog][prog][prog][prog] ->            <- one row per channel, scrolls sideways
 Louie Zong      [prog][prog][prog] ->
 
-COOKING
-J. Kenji López-Alt [prog][prog][prog] ->
+DJ SETS
+Picked by Kyle  [tile]                                 <- same tiles as On air, no lamp
+[prog][prog][prog] ->
 ...
+
+RADIO DIAL (its own page)
+Tune in around the world
+Radio Garden          Radiooooo                        <- name as a link, one line of note
 ```
 
 On a phone the channel name sits above its row. Wider screens show more of each row.

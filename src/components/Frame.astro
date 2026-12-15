@@ -1,5 +1,5 @@
 ---
-// The shell every Video feed page shares: LabLayout, the title, the section links, and the
+// The shell every Music feed page shares: LabLayout, the title, the section links, and the
 // screen that plays whatever you pick. On wide screens the screen stays on the right while
 // you browse; on narrow ones it appears above the page once something is playing.
 import LabLayout from 'kp-design/layouts/LabLayout.astro';
@@ -16,15 +16,15 @@ const { title, description, current } = Astro.props;
 ---
 
 <LabLayout
-  lab={{ name: 'Video feed', href: '/watch/' }}
+  lab={{ name: 'Music feed', href: '/watch/' }}
   about="/watch/about/"
   title={title}
   description={description}
   image="/watch/og.png"
-  imageAlt="Video feed: a listings guide of YouTube channels with an on-air strip of live music streams."
+  imageAlt="Music feed: a listings guide of DJ sets and live music, with an on-air strip of 24/7 streams."
 >
   <div class="lab-page feed">
-    <p class="title"><a href="/watch/" aria-current={current ? undefined : 'page'}>Video feed</a></p>
+    <p class="title"><a href="/watch/" aria-current={current ? undefined : 'page'}>Music feed</a></p>
 
     <nav class="sections" aria-label="Sections">
       {
@@ -34,6 +34,7 @@ const { title, description, current } = Astro.props;
           </a>
         ))
       }
+      <a href="/watch/radio/" aria-current={current === 'radio' ? 'page' : undefined}>Radio dial</a>
     </nav>
 
     <div class="layout">
@@ -92,7 +93,7 @@ const { title, description, current } = Astro.props;
       screen.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
     }
 
-    track(kind === 'stream' ? 'Played Stream' : 'Played Video', { video_id: id, channel, section });
+    track(kind === 'stream' ? 'Played Stream' : 'Played Video', { video_id: id, channel, section, picked: kind === 'pick' });
   });
 </script>
 

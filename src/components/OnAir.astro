@@ -1,21 +1,23 @@
 ---
 // The on-air strip: big tiles for 24/7 live streams. The one bold element (design/PLAN.md).
+// The same tiles, without the Live lamp, show the sets Kyle picked by hand.
 import type { Stream } from '../data/channels';
 import { thumb, watchUrl } from '../lib/load';
 
-interface Props { streams: Stream[]; section: string; }
-const { streams, section } = Astro.props;
+interface Props { streams: Stream[]; section: string; label?: string; live?: boolean; level?: 2 | 3; }
+const { streams, section, label = 'On air', live = true, level = 2 } = Astro.props;
+const Heading = level === 3 ? 'h3' : 'h2';
 ---
 
 <div class="onair">
-  <h2 class="label">On air</h2>
+  <Heading class="label">{label}</Heading>
   <ul>
     {
       streams.map((s) => (
         <li>
-          <a href={watchUrl(s.id)} data-play={s.id} data-kind="stream" data-section={section} data-channel={s.channel} data-title={s.title}>
+          <a href={watchUrl(s.id)} data-play={s.id} data-kind={live ? 'stream' : 'pick'} data-section={section} data-channel={s.channel} data-title={s.title}>
             <img src={thumb(s.id)} alt="" width="320" height="180" referrerpolicy="no-referrer" />
-            <span class="lamp">Live</span>
+            {live && <span class="lamp">Live</span>}
             <span class="name">{s.title}</span>
             <span class="by">{s.channel}</span>
           </a>

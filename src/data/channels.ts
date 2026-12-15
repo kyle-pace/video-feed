@@ -1,4 +1,4 @@
-// The channels on Video feed, picked by hand. This file is the whole curation: add a
+// The channels on Music feed, picked by hand. This file is the whole curation: add a
 // channel by adding a line to a section. The id is the channel's YouTube id (starts with
 // "UC"); find it on the channel's page or in its RSS link.
 //
@@ -10,7 +10,10 @@ export type Stream = { id: string; title: string; channel: string };
 export type Section = {
   slug: string;
   name: string;
+  /** 24/7 live streams, shown as the on-air strip. */
   streams?: Stream[];
+  /** Single videos Kyle picked by hand (a set he loves), shown as big tiles above the listings. */
+  picks?: Stream[];
   channels: Channel[];
 };
 
@@ -32,30 +35,33 @@ export const sections: Section[] = [
     ],
   },
   {
+    slug: 'dj-sets',
+    name: 'DJ sets',
+    picks: [
+      { id: 'QqUBoYmFyKI', title: 'Electronic mix with Japanese dyers', channel: 'Login.jp' },
+    ],
+    channels: [
+      { id: 'UCGBpxWJr9FNOcFYA5GkKrMg', name: 'Boiler Room' },
+      { id: 'UCPKT_csvP72boVX0XrMtagQ', name: 'Cercle' },
+      { id: 'UCJOtExbMu0RqIdiE4nMUPxQ', name: 'The Lot Radio' },
+      { id: 'UCEmQRq5bxIUNGvAWj41AoaA', name: 'Login.jp' },
+    ],
+  },
+  {
+    slug: 'sessions',
+    name: 'Live sessions',
+    channels: [
+      { id: 'UC3I2GFN_F8WudD_2jUZbojA', name: 'KEXP' },
+      { id: 'UC4eYXhJI4-7wSWc8UNRwD4A', name: 'NPR Music' },
+      { id: 'UC2Qw1dzXDBAZPwS7zm37g8g', name: 'COLORS' },
+    ],
+  },
+  {
     slug: 'learn-music',
     name: 'Learn music',
     channels: [{ id: 'UCFIvZYZp70IIrytPaF1eJrA', name: 'Jon Makes Beats' }],
   },
-  {
-    slug: 'cooking',
-    name: 'Cooking',
-    channels: [
-      { id: 'UCqqJQ_cXSat0KIAVfIfKkVA', name: 'J. Kenji López-Alt' },
-      { id: 'UC54SLBnD5k5U3Q6N__UjbAw', name: 'Chinese Cooking Demystified' },
-      { id: 'UC27C_HWo-UmKkdWGsRJZ8EA', name: 'Pailin’s Kitchen' },
-      { id: 'UCsIF9vk-I_PV1P-ShDFA84A', name: 'Made With Lau' },
-      { id: 'UC8gFadPgK2r1ndqLI04Xvvw', name: 'Maangchi' },
-      { id: 'UCs_G1H3cQ6m7vEoViij41Xw', name: 'The Woks of Life' },
-      { id: 'UCICdNqyJqyHB3_uDVtmFhPA', name: 'Cook Well w/ Ethan Chlebowski' },
-    ],
-  },
-  {
-    slug: 'coffee',
-    name: 'Coffee',
-    channels: [
-      { id: 'UCMb0O2CdPBNi-QqPk5T3gsQ', name: 'James Hoffmann' },
-      { id: 'UCEkuogE57xac9EPZ3EZwWIg', name: 'Morgan Eckroth' },
-      { id: 'UC9VhfQi-D-7morDdwjVcJPA', name: 'Seattle Coffee Gear' },
-    ],
-  },
 ];
+
+/** Sections that used to be here. Their old addresses send people to the front page. */
+export const retired = ['cooking', 'coffee'];
