@@ -93,7 +93,8 @@ const { title, description, current } = Astro.props;
       screen.scrollIntoView({ behavior: calm.matches ? 'auto' : 'smooth', block: 'start' });
     }
 
-    track(kind === 'stream' ? 'Played Stream' : 'Played Video', { video_id: id, channel, section, picked: kind === 'pick' });
+    if (kind === 'stream') track('Played Stream', { video_id: id, channel, section });
+    else track('Played Video', { video_id: id, channel, section, picked: kind === 'pick' });
   });
 </script>
 
